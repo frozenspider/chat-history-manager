@@ -88,7 +88,7 @@ fn merge_inner(
 ) -> Result<Dataset> {
     let new_ds = Dataset {
         uuid: PbUuid::random(),
-        alias: format!("{} (merged)", master.ds.alias),
+        alias: master.ds.alias.clone(),
     };
     let new_ds = new_dao.insert_dataset(new_ds)?;
 
